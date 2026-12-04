@@ -113,20 +113,9 @@ flowchart LR
 
 ## 📌 ERD
 
-```mermaid
-erDiagram
-    direction LR
-    pharmacies ||--o{ users : ""
-    pharmacies ||--o{ prescriptions : ""
-    users ||--o{ prescriptions : "올림"
-    prescriptions ||--o{ images : ""
-    prescriptions ||--o{ approvals : "HITL 응답"
-    users ||--o{ approvals : ""
-    prescriptions ||--o{ inspections : ""
-    images ||--o{ inspections : ""
-    prescriptions ||--|| dispense_records : ""
-    users ||--o{ dispense_records : ""
-```
+<img src="docs/erd.png" width="100%">
+
+PostgreSQL 16 · `web/schema.sql` 기준. LangGraph 체크포인트(PostgresSaver)는 같은 DB의 별도 테이블에 저장되고, thread_id = 처방 id로 연결됩니다.
 
 <br><br>
 
