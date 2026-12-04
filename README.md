@@ -83,24 +83,7 @@
 
 ## 📌 Agent 설계 (담당: 신재석)
 
-처방 1건이 LangGraph thread 1개이며, 약사 확인이 필요한 두 곳에서 `interrupt`로 멈춘 뒤 PostgreSQL 체크포인트에서 이어 갑니다.
-
-```mermaid
-flowchart LR
-    U([사진 업로드]) --> R{라우터<br/>웹이 정한 사진 종류}
-    R -- 처방전 --> S[structure<br/>규칙 → LLM]
-    S --> M[match<br/>코드·이름·API]
-    M --> K[risk<br/>DUR 대조 + RAG 근거]
-    K --> P[make_plan<br/>칸별 조제 계획]
-    P --> H1{{HITL ①<br/>조제지시서 승인}}
-    H1 -- edit --> M
-    H1 -- approve / manual --> W([트레이 대기])
-    R -- 트레이 --> T[tray<br/>CV 검수 결과 확인]
-    T -- 불일치 있음 --> H2{{HITL ②<br/>검수 확인}}
-    T -- 전 칸 일치 --> D([완료])
-    H2 -- confirm --> D
-    H2 -- redo --> W
-```
+<img src="docs/agent_flow.png" width="100%">
 
 | 구성 | 내용 |
 |---|---|
@@ -121,30 +104,7 @@ PostgreSQL 16 · `web/schema.sql` 기준. LangGraph 체크포인트(PostgresSave
 
 ## 📌 시스템 아키텍처
 
-```mermaid
-flowchart LR
-    Ph([약사 · 브라우저]) <--> Web[Flask 웹<br/>Gunicorn]
-    Web <--> DB[(PostgreSQL 16<br/>업무 데이터 + 체크포인트)]
-    Web --> CV[CV 모듈<br/>EasyOCR · YOLO26n · YOLO26n-seg]
-    Web <--> AG[Agent<br/>LangGraph]
-    AG <--> MCP[MCP 서버<br/>도구 7개]
-    MCP --> API[식약처 의약품 · DUR API]
-    MCP --> RAG[RAG 색인<br/>BM25 + 임베딩]
-    AG --> LLM[gpt-5-mini]
-```
-
-<br><br>
-
-## 📌 Git Commit Message Convention
-
-* feat : 새로운 기능 추가
-* fix : 버그 수정
-* refactor : 코드 리팩토링(동일 기능 내 코드 개선)
-* test : 테스트 추가·수정
-* docs : 문서와 관련된 모든 것
-* chore : 빌드 설정 변경 및 기타 환경설정
-
-괄호 안에 파트를 적습니다. 예) `fix(agent): ...`, `feat(web): ...`
+<img src="docs/architecture.png" width="100%">
 
 <br><br>
 
