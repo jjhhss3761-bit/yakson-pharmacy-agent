@@ -284,4 +284,4 @@ docker compose up --build -d
 http://localhost:5000 접속. API 키 없이 화면 흐름만 보려면 `.env`에서 `AGENT_BACKEND=fake`, `CV_USE_STUB=1`로 둡니다.
 모델 가중치(`.pt`)는 저장소에 없습니다 (`models/v2b/weights/last.pt`, `models/seg_v1/weights/best.pt`).
 
-> 1차 팀 제출본은 [`v1-team-final`](../../tree/v1-team-final) 브랜치, 팀 저장소는 [Plancard/pharmacy-ai](https://github.com/Plancard/pharmacy-ai)
+> 팀 저장소: [Plancard/pharmacy-ai](https://github.com/Plancard/pharmacy-ai)
